@@ -11,7 +11,7 @@ import (
 	"github.com/mattn/go-runewidth"
 	"k8s.io/client-go/dynamic"
 
-	"github.com/gsanders/oc-aibom/internal/aibom"
+	"github.com/gavinsan33/oc-aibomrun/internal/aibom"
 )
 
 // The interactive browser `oc aibomrun` opens with no arguments: a cursor over

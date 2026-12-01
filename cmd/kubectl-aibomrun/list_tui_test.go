@@ -7,7 +7,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/gsanders/oc-aibom/internal/aibom"
+	"github.com/gavinsan33/oc-aibomrun/internal/aibom"
 )
 
 func testModel() listModel {

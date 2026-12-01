@@ -11,7 +11,7 @@ import (
 
 	"k8s.io/client-go/dynamic"
 
-	"github.com/gsanders/oc-aibom/internal/aibom"
+	"github.com/gavinsan33/oc-aibomrun/internal/aibom"
 )
 
 var sparkBlocks = []rune("▁▂▃▄▅▆▇█")

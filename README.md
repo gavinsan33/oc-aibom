@@ -2,15 +2,15 @@
   <img src=".github/logo.svg" alt="" width="128">
 </p>
 
-<h1 align="center">oc-aibom</h1>
+<h1 align="center">oc-aibomrun</h1>
 
 <p align="center"><strong>List, inspect, diff and compare AIBOMs from the terminal</strong></p>
 
 <p align="center">
-  <a href="https://gavinsan33.github.io/project-aibom/oc-aibom/"><img src="https://img.shields.io/badge/docs-Project%20AIBOM-00897b?logo=materialformkdocs&logoColor=white" alt="Documentation"></a>
-  <a href="https://github.com/gavinsan33/oc-aibom/releases/latest"><img src="https://img.shields.io/github/v/release/gavinsan33/oc-aibom?label=version" alt="Version"></a>
-  <a href="https://github.com/gavinsan33/oc-aibom/blob/main/go.mod"><img src="https://img.shields.io/github/go-mod/go-version/gavinsan33/oc-aibom" alt="Go version"></a>
-  <a href="https://github.com/gavinsan33/oc-aibom/blob/main/LICENSE"><img src="https://img.shields.io/github/license/gavinsan33/oc-aibom" alt="License"></a>
+  <a href="https://gavinsan33.github.io/project-aibom/oc-aibomrun/"><img src="https://img.shields.io/badge/docs-Project%20AIBOM-00897b?logo=materialformkdocs&logoColor=white" alt="Documentation"></a>
+  <a href="https://github.com/gavinsan33/oc-aibomrun/releases/latest"><img src="https://img.shields.io/github/v/release/gavinsan33/oc-aibomrun?label=version" alt="Version"></a>
+  <a href="https://github.com/gavinsan33/oc-aibomrun/blob/main/go.mod"><img src="https://img.shields.io/github/go-mod/go-version/gavinsan33/oc-aibomrun" alt="Go version"></a>
+  <a href="https://github.com/gavinsan33/oc-aibomrun/blob/main/LICENSE"><img src="https://img.shields.io/github/license/gavinsan33/oc-aibomrun" alt="License"></a>
 </p>
 
 A `kubectl`/`oc` plugin for browsing, filtering and comparing the `AIBOM`
@@ -20,7 +20,7 @@ records for each AI workload run, without digging through
 `oc get aibomrun -o yaml`. It also verifies each AIBOM's signature. It uses only
 the standard Kubernetes API, and works the same with `kubectl` as with `oc`.
 
-**Full documentation lives on the [docs site](https://gavinsan33.github.io/project-aibom/oc-aibom/).** This README only
+**Full documentation lives on the [docs site](https://gavinsan33.github.io/project-aibom/oc-aibomrun/).** This README only
 covers what the plugin does and how to install it.
 
 ## Install
@@ -28,8 +28,8 @@ covers what the plugin does and how to install it.
 With [krew](https://krew.sigs.k8s.io/), using this repo as its own plugin index:
 
 ```sh
-oc krew index add oc-aibom https://github.com/gavinsan33/oc-aibom.git
-oc krew install oc-aibom/aibomrun
+oc krew index add oc-aibomrun https://github.com/gavinsan33/oc-aibomrun.git
+oc krew install oc-aibomrun/aibomrun
 ```
 
 Or from source (Go 1.22+), which also installs shell completion:
@@ -38,8 +38,8 @@ Or from source (Go 1.22+), which also installs shell completion:
 make install
 ```
 
-Upgrading from the old `oc aibom` name? Remove that plugin first; see
-[Upgrading](https://gavinsan33.github.io/project-aibom/oc-aibom/install/#upgrading-from-oc-aibom).
+Installed from the old `oc-aibom` index, or as `oc aibom`? See
+[Upgrading](https://gavinsan33.github.io/project-aibom/oc-aibomrun/install/#upgrading-from-the-oc-aibom-index).
 
 ## Usage
 
@@ -71,17 +71,17 @@ Run with no subcommand on a terminal, it opens an interactive browser:
 
 Inside describe, compare and graph, `d` and `g` switch between the detail and
 graph views, and `q`/`esc` goes back to the list. The graph view has its own
-keys; see [graph](https://gavinsan33.github.io/project-aibom/oc-aibom/usage/graph/#keys).
+keys; see [graph](https://gavinsan33.github.io/project-aibom/oc-aibomrun/usage/graph/#keys).
 
 ![Two runs compared across GPU, CPU, memory and network panels](docs/img/graph-grid-overview.png)
 
 ## Documentation
 
-- [Install](https://gavinsan33.github.io/project-aibom/oc-aibom/install/): krew, source builds, shell completion, upgrading
-- [list](https://gavinsan33.github.io/project-aibom/oc-aibom/usage/list/): filters, sorting, and the interactive browser's keys
-- [describe](https://gavinsan33.github.io/project-aibom/oc-aibom/usage/describe/): every section, and what each signature and telemetry status means
-- [diff and compare](https://gavinsan33.github.io/project-aibom/oc-aibom/usage/diff-compare/)
-- [graph](https://gavinsan33.github.io/project-aibom/oc-aibom/usage/graph/): the chart view, its keys, and text output
-- [export](https://gavinsan33.github.io/project-aibom/oc-aibom/usage/export/): CycloneDX output
-- [Flags](https://gavinsan33.github.io/project-aibom/oc-aibom/reference/flags/)
-- [Development](https://gavinsan33.github.io/project-aibom/oc-aibom/reference/development/): Makefile targets, project layout, releasing
+- [Install](https://gavinsan33.github.io/project-aibom/oc-aibomrun/install/): krew, source builds, shell completion, upgrading
+- [list](https://gavinsan33.github.io/project-aibom/oc-aibomrun/usage/list/): filters, sorting, and the interactive browser's keys
+- [describe](https://gavinsan33.github.io/project-aibom/oc-aibomrun/usage/describe/): every section, and what each signature and telemetry status means
+- [diff and compare](https://gavinsan33.github.io/project-aibom/oc-aibomrun/usage/diff-compare/)
+- [graph](https://gavinsan33.github.io/project-aibom/oc-aibomrun/usage/graph/): the chart view, its keys, and text output
+- [export](https://gavinsan33.github.io/project-aibom/oc-aibomrun/usage/export/): CycloneDX output
+- [Flags](https://gavinsan33.github.io/project-aibom/oc-aibomrun/reference/flags/)
+- [Development](https://gavinsan33.github.io/project-aibom/oc-aibomrun/reference/development/): Makefile targets, project layout, releasing

@@ -1,4 +1,4 @@
-# oc-aibom
+# oc-aibomrun
 
 A `kubectl`/`oc` plugin that makes it easier to filter through and compare [AIBOM](https://github.com/gavinsan33/aibom-webhook-service) (`aibom.io/v1`) custom resources than raw `oc get aibomrun -o yaml`, using only the standard Kubernetes API.
 

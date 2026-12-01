@@ -5,16 +5,27 @@
 Install via [krew](https://krew.sigs.k8s.io/), kubectl's plugin manager, using this repository as a self-hosted plugin index:
 
 ```sh
-oc krew index add oc-aibom https://github.com/gavinsan33/oc-aibom.git
-oc krew install oc-aibom/aibomrun
+oc krew index add oc-aibomrun https://github.com/gavinsan33/oc-aibomrun.git
+oc krew install oc-aibomrun/aibomrun
+```
+
+### Upgrading from the `oc-aibom` index
+
+The repository was renamed from `oc-aibom` to `oc-aibomrun`, and the krew index name changed with it. The plugin itself is unchanged. Swap the index and reinstall:
+
+```sh
+oc krew uninstall aibomrun
+oc krew index remove oc-aibom
+oc krew index add oc-aibomrun https://github.com/gavinsan33/oc-aibomrun.git
+oc krew install oc-aibomrun/aibomrun
 ```
 
 ### Upgrading from `oc aibom`
 
-The plugin used to install as `kubectl-aibom` (krew plugin `oc-aibom/aibom`), invoked as `oc aibom`. That name belongs to [k8s-aibom](https://github.com/GoogleCloudPlatform/k8s-aibom)'s krew plugin, which a `kubectl-aibom` binary on `PATH` would shadow, so it is now `kubectl-aibomrun`, invoked as `oc aibomrun`. Remove the old one and install the new one:
+The plugin used to install as `kubectl-aibom` (krew plugin `oc-aibom/aibom`), invoked as `oc aibom`. That name belongs to [k8s-aibom](https://github.com/GoogleCloudPlatform/k8s-aibom)'s krew plugin, which a `kubectl-aibom` binary on `PATH` would shadow, so it is now `kubectl-aibomrun`, invoked as `oc aibomrun`. Remove the old one, then swap the index as above (skipping its `uninstall aibomrun` line):
 
 ```sh
-oc krew uninstall aibom && oc krew update && oc krew install oc-aibom/aibomrun
+oc krew uninstall aibom
 # or, for a source install:
 sudo rm -f /usr/local/bin/kubectl-aibom /usr/local/bin/kubectl_complete-aibom /usr/local/bin/oc_complete-aibom
 ```

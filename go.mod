@@ -1,4 +1,4 @@
-module github.com/gsanders/oc-aibom
+module github.com/gavinsan33/oc-aibomrun
 
 go 1.22.0
 

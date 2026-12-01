@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gsanders/oc-aibom/internal/aibom"
+	"github.com/gavinsan33/oc-aibomrun/internal/aibom"
 )
 
 func describeOutput(t *testing.T, raw string) string {
