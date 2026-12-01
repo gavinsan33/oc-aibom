@@ -15,8 +15,8 @@ fails with the list of supported ones.
 A [CycloneDX 1.6](https://cyclonedx.org/docs/1.6/json/) JSON document, for
 tools that read software and ML BOMs (Dependency-Track, GUAC, Lightwell).
 
-The mapping follows aibom-webhook-service's
-[CycloneDX mapping](https://gavinsan33.github.io/project-aibom/aibom-webhook-service/reference/cyclonedx-mapping/),
+The mapping follows aibom-operator's
+[CycloneDX mapping](https://gavinsan33.github.io/project-aibom/aibom-operator/reference/cyclonedx-mapping/),
 which lists every record field with where it goes. Most fields have no native
 CycloneDX place and become `aibomrun:*` properties. The record itself stays
 the signed source; the document is derived from it and unsigned. It carries

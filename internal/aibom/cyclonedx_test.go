@@ -14,7 +14,7 @@ import (
 )
 
 // go test ./internal/aibom -run CycloneDX -update rewrites the samples;
-// copy them to aibom-webhook-service's docs/examples/cyclonedx/ after.
+// copy them to aibom-operator's docs/examples/cyclonedx/ after.
 var updateSamples = flag.Bool("update", false, "rewrite testdata/cyclonedx samples")
 
 // loadRecord decodes a fixture the way the dynamic client does (integers as

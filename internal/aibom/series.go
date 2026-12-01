@@ -11,7 +11,7 @@ import (
 )
 
 // Series is the document stored in AIBOMTelemetry.spec.seriesJson (see
-// aibom-webhook-service's CLAUDE.md, "Telemetry Time Series"). Points are
+// aibom-operator's CLAUDE.md, "Telemetry Time Series"). Points are
 // [unix seconds, value] pairs; units are raw base units.
 type Series struct {
 	Window struct {

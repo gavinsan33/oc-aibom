@@ -16,7 +16,7 @@ import (
 )
 
 // VerifyStatus is the outcome of checking an AIBOM's signature. See
-// aibom-webhook-service's CLAUDE.md, "Compiled AIBOM Signing", for the
+// aibom-operator's CLAUDE.md, "Compiled AIBOM Signing", for the
 // full design this verifies against.
 type VerifyStatus int
 
@@ -125,7 +125,7 @@ func Verify(ctx context.Context, client dynamic.Interface, a AIBOM) VerifyResult
 }
 
 // canonicalizeData produces the same RFC 8785 (JCS) canonical bytes that
-// aibom-webhook-service's postprocess.py signed spec.data with (see its
+// aibom-operator's postprocess.py signed spec.data with (see its
 // sign_aibom, and CLAUDE.md's Compiled AIBOM Signing). data is re-marshaled
 // with the standard library first -- key order and whitespace don't matter,
 // jcs.Transform re-parses and re-canonicalizes regardless -- so this only
