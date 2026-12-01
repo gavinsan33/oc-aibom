@@ -190,7 +190,7 @@ func TestVerify_InvalidWhenPublicKeyWrongSize(t *testing.T) {
 }
 
 func TestCanonicalizeData_MatchesGoJCSReferenceOutput(t *testing.T) {
-	// Same fixture as aibom-webhook-service's
+	// Same fixture as aibom-operator's
 	// test_sign_aibom_matches_go_jcs_reference_output, run through the other
 	// side of the same cross-language check: this repo's Go jcs output
 	// should match that repo's Python rfc8785 output byte-for-byte, since

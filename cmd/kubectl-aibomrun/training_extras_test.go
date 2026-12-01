@@ -9,7 +9,7 @@ import (
 	"github.com/gavinsan33/oc-aibomrun/internal/aibom"
 )
 
-// A training block as aibom-webhook-service's postprocess writes it for a
+// A training block as aibom-operator's postprocess writes it for a
 // Trainer run with weight decay (two param groups) and a reseeded torch RNG.
 const observedTraining = `{
   "optimizer": "adamw_torch_fused",

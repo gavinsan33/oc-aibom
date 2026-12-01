@@ -15,7 +15,7 @@
 
 A `kubectl`/`oc` plugin for browsing, filtering and comparing the `AIBOM`
 custom resources that
-[aibom-webhook-service](https://github.com/gavinsan33/aibom-webhook-service)
+[aibom-operator](https://github.com/gavinsan33/aibom-operator)
 records for each AI workload run, without digging through
 `oc get aibomrun -o yaml`. It also verifies each AIBOM's signature. It uses only
 the standard Kubernetes API, and works the same with `kubectl` as with `oc`.

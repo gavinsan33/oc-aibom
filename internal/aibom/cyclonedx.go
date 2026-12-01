@@ -1,7 +1,7 @@
 package aibom
 
 // CycloneDX export: an AIBOM record as a CycloneDX 1.6 document, following
-// aibom-webhook-service's docs/reference/cyclonedx-mapping.md row by row.
+// aibom-operator's docs/reference/cyclonedx-mapping.md row by row.
 // That page is the spec; this is its only implementation. spec.data stays
 // the signed source: the document is derived from it and never adds a value
 // the record doesn't have.
@@ -26,6 +26,10 @@ import (
 )
 
 // uuid5(NAMESPACE_URL, "https://github.com/gavinsan33/aibom-webhook-service")
+//
+// The URL is the operator repo's name before its rename to aibom-operator,
+// kept as is: it's the UUID's input, not a link, and changing it would give
+// every workload a different serial number than earlier exports.
 var cdxSerialNamespace = [16]byte{
 	0xef, 0xb5, 0x1e, 0x52, 0xf1, 0xc6, 0x57, 0xaf,
 	0xb4, 0x09, 0x62, 0x1e, 0x82, 0x6f, 0x23, 0x01,

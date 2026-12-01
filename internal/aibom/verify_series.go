@@ -16,7 +16,7 @@ import (
 
 // SeriesStatus is the outcome of checking an AIBOM's persisted telemetry
 // time series against the digest in its signed data. See
-// aibom-webhook-service's CLAUDE.md, "Telemetry Time Series".
+// aibom-operator's CLAUDE.md, "Telemetry Time Series".
 type SeriesStatus int
 
 const (

@@ -4,7 +4,7 @@
 oc aibomrun graph <name> [<name>...]
 ```
 
-Charts the telemetry time series stored with one or more AIBOMs. The series are the downsampled per-metric lines `aibom-webhook-service` saves in an `AIBOMTelemetry` object when a run completes, so this works long after Prometheus's retention window has passed. AIBOMs created without a stored series (older ones, or runs where Prometheus had no data) are left out with a note.
+Charts the telemetry time series stored with one or more AIBOMs. The series are the downsampled per-metric lines `aibom-operator` saves in an `AIBOMTelemetry` object when a run completes, so this works long after Prometheus's retention window has passed. AIBOMs created without a stored series (older ones, or runs where Prometheus had no data) are left out with a note.
 
 ```sh
 oc aibomrun graph my-run

@@ -205,7 +205,7 @@ func main() {
 		Short: "Export one AIBOM in another format (CycloneDX 1.6)",
 		Long: `Print one AIBOM in another format on stdout. Nothing is written to the
 cluster or to disk. Formats (-o): cyclonedx (default), a CycloneDX 1.6 JSON
-document following aibom-webhook-service's docs/reference/cyclonedx-mapping.md.
+document following aibom-operator's docs/reference/cyclonedx-mapping.md.
 The record's signature is checked as in describe; if it isn't valid, a warning
 goes to stderr and the document is still printed.`,
 		Args:              cobra.ExactArgs(1),
@@ -380,7 +380,7 @@ var metricLabels = map[string]string{
 
 // telemetryMetricOrder and telemetryMetricLabels give a fixed display order
 // and label for ResourceUtilization.Metrics, which is keyed by the same raw
-// names as aibom-webhook-service's TELEMETRY_QUERIES (a Go map has no
+// names as aibom-operator's TELEMETRY_QUERIES (a Go map has no
 // inherent order).
 var telemetryMetricOrder = []string{
 	"gpu_utilization", "gpu_memory_used", "gpu_power",
@@ -402,7 +402,7 @@ var telemetryMetricLabels = map[string]string{
 
 // servingMetricOrder and servingMetricLabels are inference.performance's analog of
 // telemetryMetricOrder/telemetryMetricLabels above -- the serving engine's own
-// metrics (aibom-webhook-service's SERVING_TELEMETRY_QUERIES), not
+// metrics (aibom-operator's SERVING_TELEMETRY_QUERIES), not
 // DCGM/cAdvisor hardware metrics.
 var servingMetricOrder = []string{
 	"time_to_first_token_seconds", "inter_token_latency_seconds",

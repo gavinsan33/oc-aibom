@@ -1,6 +1,6 @@
 // Package aibom contains types and Kubernetes API logic for the AIBOM
 // custom resource (group aibom.io, kind AIBOM), produced by
-// aibom-webhook-service's postprocessing job for each instrumented
+// aibom-operator's postprocessing job for each instrumented
 // training/fine-tuning/inference workload.
 package aibom
 
@@ -23,7 +23,7 @@ type AIBOM struct {
 	Data             Data   `json:"data"`
 
 	// Signature and SignaturePublicKey are base64 Ed25519 values postprocess.py
-	// writes at creation time (see aibom-webhook-service's CLAUDE.md, "Compiled
+	// writes at creation time (see aibom-operator's CLAUDE.md, "Compiled
 	// AIBOM Signing"). Empty on an AIBOM created before that feature shipped, or
 	// in a namespace with no aibom-compiled-signing-key Secret -- not itself a
 	// sign of tampering, see Verify's Unsigned status.
@@ -47,7 +47,7 @@ type Data struct {
 	// ExperimentIntentDeclaredVia is "annotation" or "inferred_from_model_detection"
 	// (empty on an AIBOM predating this field, or when ExperimentIntent fell
 	// through to "unknown" with nothing to attribute it to) -- see
-	// aibom-webhook-service's CLAUDE.md, "Experiment Intent Detection".
+	// aibom-operator's CLAUDE.md, "Experiment Intent Detection".
 	ExperimentIntentDeclaredVia string              `json:"experiment_intent_declared_via"`
 	ExperimentName              string              `json:"experiment_name"`
 	ExperimentDescription       string              `json:"experiment_description"`
@@ -164,7 +164,7 @@ type Model struct {
 	SpeculativeDecoding *SpeculativeDecoding `json:"speculative_decoding,omitempty"`
 
 	// Populated only when the webhook could read the model's own files
-	// (a pre-pulled pvc:// model), see aibom-webhook-service's
+	// (a pre-pulled pvc:// model), see aibom-operator's
 	// detect_model_from_storage. Identification, not verification.
 	NameDeclaredVia string `json:"name_declared_via,omitempty"`
 	Revision        string `json:"revision,omitempty"`
@@ -222,7 +222,7 @@ type Training struct {
 }
 
 // OptimizerConfig is the optimizer the run built (DeclaredVia
-// "runtime_optimizer", from aibom-webhook-service's torch.optim.Optimizer
+// "runtime_optimizer", from aibom-operator's torch.optim.Optimizer
 // hook) or, failing that, the settings TrainingArguments or the training
 // CLI declared for it ("training_arguments", "cli_arg"). Params holds the
 // settings every param group shares, under torch's names (lr, betas, eps,
@@ -237,7 +237,7 @@ type OptimizerConfig struct {
 	DeclaredVia string           `json:"declared_via,omitempty"`
 }
 
-// Precision is the numerical-precision detail aibom-webhook-service's
+// Precision is the numerical-precision detail aibom-operator's
 // runtime hooks saw: the TF32 switches (nil when not captured, which isn't
 // the same as false), each distinct enabled torch.autocast "device:dtype",
 // FP8 training, an FSDP mixed-precision policy, and DeepSpeed's bf16/fp16.
@@ -374,7 +374,7 @@ type Inference struct {
 	EnablePrefixCaching any    `json:"enable_prefix_caching,omitempty"`
 	// Performance is nil on an AIBOM predating this field, or whenever the
 	// workload's serving_engine isn't one SERVING_TELEMETRY_QUERIES covers
-	// (vLLM/llm-d, TGI, SGLang, LMDeploy) -- see aibom-webhook-service's
+	// (vLLM/llm-d, TGI, SGLang, LMDeploy) -- see aibom-operator's
 	// CLAUDE.md, "Inference Performance Telemetry".
 	Performance *InferencePerformance `json:"performance,omitempty"`
 }
@@ -463,7 +463,7 @@ func (r ResourceUtilization) MetricAvg(key string) float64 {
 // MetricSegments is a first/middle/last-third breakdown of one telemetry
 // metric's average across a run. A pointer is used because a segment can be
 // legitimately absent (a run too short to fill three slices) rather than
-// zero -- see compute_metric_stats() in aibom-webhook-service's
+// zero -- see compute_metric_stats() in aibom-operator's
 // postprocess.py.
 type MetricSegments struct {
 	FirstThird  *float64 `json:"first_third"`
@@ -474,7 +474,7 @@ type MetricSegments struct {
 // MetricStats is the full min/max/avg/p95/segments breakdown of one
 // telemetry metric across a run, as compiled by postprocess.py's
 // compute_metric_stats(). Keyed in ResourceUtilization.Metrics by the same
-// names as aibom-webhook-service's TELEMETRY_QUERIES: gpu_utilization,
+// names as aibom-operator's TELEMETRY_QUERIES: gpu_utilization,
 // gpu_memory_used, gpu_power, cpu_usage, memory_usage, network_receive,
 // network_transmit.
 // Limit is only present for memory_usage/cpu_usage (the only metrics with a
