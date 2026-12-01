@@ -13,7 +13,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/gsanders/oc-aibom/internal/aibom"
+	"github.com/gavinsan33/oc-aibomrun/internal/aibom"
 )
 
 func TestSparkline(t *testing.T) {

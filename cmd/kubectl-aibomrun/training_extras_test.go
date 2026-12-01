@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gsanders/oc-aibom/internal/aibom"
+	"github.com/gavinsan33/oc-aibomrun/internal/aibom"
 )
 
 // A training block as aibom-webhook-service's postprocess writes it for a
