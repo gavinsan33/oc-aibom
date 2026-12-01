@@ -28,7 +28,7 @@ plugins/aibomrun.yaml   krew manifest; this repo is its own krew index
 
 ## Releasing
 
-Push a `v*` tag. The `release` workflow builds the archives with `make dist`, publishes them and `checksums.txt` as a GitHub release, then commits the new version and sha256 values to `plugins/aibomrun.yaml` on `main`. Nothing needs editing by hand; `krew install oc-aibom/aibomrun` picks up the release once that commit lands.
+Push a `v*` tag. The `release` workflow builds the archives with `make dist`, publishes them and `checksums.txt` as a GitHub release, then commits the new version and sha256 values to `plugins/aibomrun.yaml` on `main`. Nothing needs editing by hand; `krew install oc-aibomrun/aibomrun` picks up the release once that commit lands.
 
 To try the krew manifest locally without a release, point a copy of it at the local archive's checksum (krew still checks the sha256 with `--archive`):
 
