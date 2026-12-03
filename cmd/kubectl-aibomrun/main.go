@@ -976,14 +976,35 @@ func printCompare(w io.Writer, items []aibom.AIBOM, changedOnly bool) {
 			marked := fr.Label + " *" // visible even with color disabled
 			label = coloredCell(marked, colorize(ansiLightCyan, marked))
 		}
-		cells := []cell{label}
+		// Libraries gets one line per library: every run lists the same
+		// names in the same order, so the lines align across columns, and a
+		// joined list per run made the table wider than the terminal.
+		lines := make([][]string, len(fr.Values))
+		height := 1
 		for i, v := range fr.Values {
 			if v == "" {
 				v = "-"
 			}
-			cells = append(cells, runCell(i, v))
+			lines[i] = []string{v}
+			if fr.Label == "Libraries" {
+				lines[i] = strings.Split(v, ", ")
+			}
+			height = max(height, len(lines[i]))
 		}
-		rows = append(rows, cells)
+		for l := 0; l < height; l++ {
+			cells := []cell{label}
+			if l > 0 {
+				cells[0] = plainCell("")
+			}
+			for i := range lines {
+				v := ""
+				if l < len(lines[i]) {
+					v = lines[i][l]
+				}
+				cells = append(cells, runCell(i, v))
+			}
+			rows = append(rows, cells)
+		}
 	}
 	if len(rows) == 1 {
 		fmt.Fprintln(w, "  (no differing fields)")
