@@ -224,6 +224,15 @@ func TestCycloneDXWarnings(t *testing.T) {
 	}
 }
 
+func TestCycloneDXDataIntegrity(t *testing.T) {
+	a := loadRecord(t, "aibom-serving-run.json")
+	a.RawData["data_integrity"] = map[string]any{"p1": map[string]any{"discovery": "verified", "dataset": "dropped"}}
+	got := props(obj(obj(convert(t, a)["metadata"])["component"]))
+	if got["aibomrun:integrity:p1:discovery"] != "verified" || got["aibomrun:integrity:p1:dataset"] != "dropped" {
+		t.Errorf("integrity properties = %q, %q", got["aibomrun:integrity:p1:discovery"], got["aibomrun:integrity:p1:dataset"])
+	}
+}
+
 func TestCycloneDXTypedAndLegacyEnvironmentAgree(t *testing.T) {
 	legacy := convert(t, loadRecord(t, "aibom-training-run.json"))["components"]
 	a := loadRecord(t, "aibom-training-run.json")

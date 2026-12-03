@@ -31,6 +31,20 @@ func TestDescribeShowsNoDatasetMessage(t *testing.T) {
 	}
 }
 
+func TestDescribeShowsDataIntegrity(t *testing.T) {
+	out := describeOutput(t, `{"data_integrity": {"p2": {"dataset": "dropped", "discovery": "verified"}, "p1": {"discovery": "unverified"}}}`)
+	if !strings.Contains(out, "In-pod Data:       p1 discovery unverified; p2 dataset dropped\n") {
+		t.Fatalf("integrity issues not shown:\n%s", out)
+	}
+	out = describeOutput(t, `{"data_integrity": {"p1": {"discovery": "verified", "dataset": "verified"}}}`)
+	if !strings.Contains(out, "In-pod Data:       ✓ Verified (2 sources, 1 pods)\n") {
+		t.Fatalf("all-verified line not shown:\n%s", out)
+	}
+	if strings.Contains(describeOutput(t, `{}`), "In-pod Data:") {
+		t.Fatal("an In-pod Data line was printed for a record without data_integrity")
+	}
+}
+
 func TestDescribeShowsWarnings(t *testing.T) {
 	out := describeOutput(t, `{"warnings": ["GPUs were allocated but Prometheus returned no gpu_utilization"]}`)
 	if !strings.Contains(out, "Warning:           GPUs were allocated but Prometheus returned no gpu_utilization\n") {

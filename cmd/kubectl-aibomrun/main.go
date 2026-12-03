@@ -9,6 +9,7 @@ import (
 	"io"
 	"math"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
@@ -612,6 +613,39 @@ func formatSeriesVerify(r aibom.SeriesResult) string {
 	}
 }
 
+// formatIntegrity summarizes the watcher's HMAC check of each pod's in-pod
+// data: green when every source verified, else each source that didn't, in
+// yellow, as "<pod> <source> <status>".
+func formatIntegrity(integrity map[string]map[string]string) string {
+	var issues []string
+	n := 0
+	sorted := func(m map[string]string) []string {
+		keys := make([]string, 0, len(m))
+		for k := range m {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		return keys
+	}
+	pods := make([]string, 0, len(integrity))
+	for pod := range integrity {
+		pods = append(pods, pod)
+	}
+	sort.Strings(pods)
+	for _, pod := range pods {
+		for _, source := range sorted(integrity[pod]) {
+			n++
+			if st := integrity[pod][source]; st != "verified" {
+				issues = append(issues, fmt.Sprintf("%s %s %s", pod, source, st))
+			}
+		}
+	}
+	if len(issues) == 0 {
+		return green("✓ Verified") + fmt.Sprintf(" (%d sources, %d pods)", n, len(integrity))
+	}
+	return yellow(strings.Join(issues, "; "))
+}
+
 func printDescribe(w io.Writer, a aibom.AIBOM, verifyResult aibom.VerifyResult, seriesResult aibom.SeriesResult, brief bool) {
 	fmt.Fprintf(w, "Name:              %s\n", a.Name)
 	fmt.Fprintf(w, "Namespace:         %s\n", a.Namespace)
@@ -636,6 +670,9 @@ func printDescribe(w io.Writer, a aibom.AIBOM, verifyResult aibom.VerifyResult, 
 	fmt.Fprintf(w, "Signature:         %s\n", formatVerify(verifyResult))
 	if seriesResult.Status != aibom.SeriesAbsent {
 		fmt.Fprintf(w, "Telemetry Series:  %s\n", formatSeriesVerify(seriesResult))
+	}
+	if len(a.Data.DataIntegrity) > 0 {
+		fmt.Fprintf(w, "In-pod Data:       %s\n", formatIntegrity(a.Data.DataIntegrity))
 	}
 	for _, warning := range a.Data.Warnings {
 		fmt.Fprintf(w, "Warning:           %s\n", yellow(warning))

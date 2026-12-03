@@ -861,6 +861,13 @@ func CycloneDX(a AIBOM) ([]byte, error) {
 	for i, warning := range list(data["warnings"]) {
 		p.add(fmt.Sprintf("aibomrun:warning:%d", i), warning)
 	}
+	integrity := obj(data["data_integrity"])
+	for _, pod := range sortedKeys(integrity) {
+		sources := obj(integrity[pod])
+		for _, source := range sortedKeys(sources) {
+			p.add(fmt.Sprintf("aibomrun:integrity:%s:%s", pod, source), sources[source])
+		}
+	}
 	p.add("aibomrun:experiment:intent", data["experiment_intent"])
 	p.add("aibomrun:experiment:intent:declaredVia", data["experiment_intent_declared_via"])
 	p.add("aibomrun:job:name", em["job_id"])

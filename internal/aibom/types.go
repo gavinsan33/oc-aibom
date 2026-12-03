@@ -63,7 +63,11 @@ type Data struct {
 	// Metrics the run should have had but Prometheus didn't return, usually
 	// an exporter that renamed its metrics. Record format 1.1.0+.
 	Warnings []string `json:"warnings,omitempty"`
-	Metadata Metadata `json:"_metadata"`
+	// DataIntegrity maps a pod to the watcher's HMAC check of each of its
+	// in-pod sources ("discovery", "storage", "dataset"): "verified",
+	// "unverified" (no key) or "dropped". Record format 1.2.0+.
+	DataIntegrity map[string]map[string]string `json:"data_integrity,omitempty"`
+	Metadata      Metadata                     `json:"_metadata"`
 }
 
 type SourceCode struct {
