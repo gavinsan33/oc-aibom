@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: aibomrun
 spec:
-  version: v1.7.0
+  version: v1.7.1
   homepage: https://github.com/gavinsan33/oc-aibomrun
   shortDescription: List, inspect, and compare AIBOM custom resources
   description: |
@@ -26,27 +26,27 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.0/kubectl-aibomrun_v1.7.0_linux_amd64.tar.gz
-    sha256: 6d9a249d3cc471dca9929fc5d83b13e6f4385906bd91ce97bfd7dd1a74862203
+    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.1/kubectl-aibomrun_v1.7.1_linux_amd64.tar.gz
+    sha256: 2eaed4b453d21cbd61c4ac1ed50a33828202bfa9c6910b235f6b6c4de64782c7
     bin: kubectl-aibomrun
   - selector:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.0/kubectl-aibomrun_v1.7.0_linux_arm64.tar.gz
-    sha256: 0a2c51d85a13a6a7896ea03432aeab7c5943054626c3f36c58f5bd8e04f298b2
+    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.1/kubectl-aibomrun_v1.7.1_linux_arm64.tar.gz
+    sha256: d8f8b4526c32c7f1b004b85b7e9823a2528029aa016e877df3faf5b6075525a1
     bin: kubectl-aibomrun
   - selector:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.0/kubectl-aibomrun_v1.7.0_darwin_amd64.tar.gz
-    sha256: ad7982bcba46c8ab2b8712daa6dfe9e3d70655bcea7f00342739cd2b97171318
+    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.1/kubectl-aibomrun_v1.7.1_darwin_amd64.tar.gz
+    sha256: e6928fba1a385185844cbf90e6aff9b391bb3c39660664ceaa583edd5881becf
     bin: kubectl-aibomrun
   - selector:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.0/kubectl-aibomrun_v1.7.0_darwin_arm64.tar.gz
-    sha256: 22b1ed5b43ae8828258439070da2da4d91efc2e6e1891a78fed196ba3cb3507a
+    uri: https://github.com/gavinsan33/oc-aibomrun/releases/download/v1.7.1/kubectl-aibomrun_v1.7.1_darwin_arm64.tar.gz
+    sha256: 66f29e2f449841c7b3f991ccfad81b261c0e9458a3f19daf5f6bbc4ab9aa9bff
     bin: kubectl-aibomrun
