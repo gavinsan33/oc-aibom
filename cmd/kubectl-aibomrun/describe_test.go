@@ -31,6 +31,16 @@ func TestDescribeShowsNoDatasetMessage(t *testing.T) {
 	}
 }
 
+func TestDescribeShowsWarnings(t *testing.T) {
+	out := describeOutput(t, `{"warnings": ["GPUs were allocated but Prometheus returned no gpu_utilization"]}`)
+	if !strings.Contains(out, "Warning:           GPUs were allocated but Prometheus returned no gpu_utilization\n") {
+		t.Fatalf("warning not shown:\n%s", out)
+	}
+	if strings.Contains(describeOutput(t, `{}`), "Warning:") {
+		t.Fatal("a Warning line was printed for a record without warnings")
+	}
+}
+
 func TestDescribeKeepsDeclaredDataset(t *testing.T) {
 	out := describeOutput(t, `{"dataset": {"declared": {"name": "tatsu-lab/alpaca", "declared_via": "cli_arg"}}}`)
 	if !strings.Contains(out, "Declared:      tatsu-lab/alpaca") || strings.Contains(out, "No dataset") {

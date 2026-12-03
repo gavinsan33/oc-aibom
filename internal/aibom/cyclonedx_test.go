@@ -215,6 +215,15 @@ func TestCycloneDXSerialPrefersTriggerUID(t *testing.T) {
 	}
 }
 
+func TestCycloneDXWarnings(t *testing.T) {
+	a := loadRecord(t, "aibom-serving-run.json")
+	a.RawData["warnings"] = []any{"first", "second"}
+	got := props(obj(obj(convert(t, a)["metadata"])["component"]))
+	if got["aibomrun:warning:0"] != "first" || got["aibomrun:warning:1"] != "second" {
+		t.Errorf("warning properties = %q, %q", got["aibomrun:warning:0"], got["aibomrun:warning:1"])
+	}
+}
+
 func TestCycloneDXTypedAndLegacyEnvironmentAgree(t *testing.T) {
 	legacy := convert(t, loadRecord(t, "aibom-training-run.json"))["components"]
 	a := loadRecord(t, "aibom-training-run.json")
