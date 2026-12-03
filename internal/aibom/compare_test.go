@@ -244,8 +244,13 @@ func TestCompareFieldsLibraries(t *testing.T) {
 	}
 	same := map[string]string{"torch": "2.11.0", "trl": "1.17.1"}
 	r, _ := findField(CompareFields([]AIBOM{run(same), run(same)}), "Libraries")
-	if r.Differs || r.Values[0] != "torch 2.11.0, trl 1.17.1" {
+	if r.Differs || r.Values[0] != "2 libraries, identical" {
 		t.Errorf("identical libraries: %+v", r)
+	}
+	// Only one run recorded any: nothing to call identical.
+	r, _ = findField(CompareFields([]AIBOM{run(same), run(nil)}), "Libraries")
+	if !r.Differs || !reflect.DeepEqual(r.Values, []string{"2 libraries", ""}) {
+		t.Errorf("one run recorded: %+v", r)
 	}
 	r, _ = findField(CompareFields([]AIBOM{
 		run(same),

@@ -95,7 +95,7 @@ func CompareFields(items []AIBOM) []FieldRow {
 				differs = true
 			}
 		}
-		if fa.label == "Libraries" && differs {
+		if fa.label == "Libraries" {
 			vals = libraryDifferences(items)
 		}
 		rows = append(rows, FieldRow{Label: fa.label, Values: vals, Differs: differs})
@@ -106,7 +106,9 @@ func CompareFields(items []AIBOM) []FieldRow {
 // libraryDifferences narrows each run's Libraries value to the libraries
 // whose version isn't the same in every run ("not imported" where a run
 // didn't import it), plus how many others match, so a one-library change isn't a whole
-// differing list. Runs that recorded no libraries stay empty and don't count.
+// differing list, and identical lists are just a count: a column of full
+// version strings per run makes the table too wide. Runs that recorded no
+// libraries stay empty and don't count.
 func libraryDifferences(items []AIBOM) []string {
 	recorded := []map[string]string{}
 	for _, a := range items {
@@ -143,6 +145,13 @@ func libraryDifferences(items []AIBOM) []string {
 		if len(libs) == 0 {
 			continue
 		}
+		if len(differing) == 0 {
+			vals[i] = libraryCount(same)
+			if len(recorded) > 1 {
+				vals[i] += ", identical"
+			}
+			continue
+		}
 		parts := make([]string, len(differing))
 		for j, n := range differing {
 			v, ok := libs[n]
@@ -157,6 +166,13 @@ func libraryDifferences(items []AIBOM) []string {
 		}
 	}
 	return vals
+}
+
+func libraryCount(n int) string {
+	if n == 1 {
+		return "1 library"
+	}
+	return fmt.Sprintf("%d libraries", n)
 }
 
 // MetricRow is one resource_utilization metric's average compared across N
