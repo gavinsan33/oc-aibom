@@ -50,6 +50,17 @@ A `Signature:` line reports whether the AIBOM's Ed25519 signature checks out:
 
 When the AIBOM has a persisted telemetry time series, a `Telemetry Series:` line reports whether that object's `spec.seriesJson` still hashes to the sha256 recorded in the signed data. AIBOMs without a stored series print no such line. To chart the series, see [graph](graph.md).
 
+## In-pod data
+
+An `In-pod Data:` line (records from aibom-operator 1.2.0 format on) reports the watcher's HMAC check of each pod's discovery, storage and dataset data, from the record's `data_integrity`. It reads `✓ Verified` (green) when every source checked out, and otherwise lists each one that didn't, in yellow, as `<pod> <source> <status>`:
+
+| Status | Meaning |
+|--------|---------|
+| `unverified` | The namespace had no key to check against, so the data is in the record unchecked. |
+| `dropped` | The signature was missing or didn't match, so the data was left out and that pod's hardware, storage or dataset fields are empty. This follows a key change for pods that were already running, or a forged write. |
+
+The record's own `Signature:` stays valid either way: it covers the data that was kept. A `verified` source came from something holding the namespace's key, which anyone who can create pods there can arrange. The CycloneDX export carries these as `aibomrun:integrity:<pod>:<source>` properties.
+
 ## Warnings
 
 A yellow `Warning:` line appears for each entry in the AIBOM's `warnings` (records from aibom-operator 1.1.0 format on): metrics the run should have had but Prometheus didn't return, such as GPU utilization for a pod with GPUs, or any of its serving engine's metrics. The usual cause is an exporter or engine that renamed its metrics. The CycloneDX export carries them as `aibomrun:warning:<i>` properties.
