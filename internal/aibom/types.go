@@ -60,7 +60,10 @@ type Data struct {
 	Inference                   *Inference          `json:"inference,omitempty"`
 	Environment                 Environment         `json:"environment"`
 	ResourceUtilization         ResourceUtilization `json:"resource_utilization"`
-	Metadata                    Metadata            `json:"_metadata"`
+	// Metrics the run should have had but Prometheus didn't return, usually
+	// an exporter that renamed its metrics. Record format 1.1.0+.
+	Warnings []string `json:"warnings,omitempty"`
+	Metadata Metadata `json:"_metadata"`
 }
 
 type SourceCode struct {

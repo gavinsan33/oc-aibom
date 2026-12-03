@@ -50,6 +50,10 @@ A `Signature:` line reports whether the AIBOM's Ed25519 signature checks out:
 
 When the AIBOM has a persisted telemetry time series, a `Telemetry Series:` line reports whether that object's `spec.seriesJson` still hashes to the sha256 recorded in the signed data. AIBOMs without a stored series print no such line. To chart the series, see [graph](graph.md).
 
+## Warnings
+
+A yellow `Warning:` line appears for each entry in the AIBOM's `warnings` (records from aibom-operator 1.1.0 format on): metrics the run should have had but Prometheus didn't return, such as GPU utilization for a pod with GPUs, or any of its serving engine's metrics. The usual cause is an exporter or engine that renamed its metrics. The CycloneDX export carries them as `aibomrun:warning:<i>` properties.
+
 | Status | Meaning |
 |--------|---------|
 | `✓ Verified` (green) | The content matches the digest, and the AIBOM's own signature is `✓ Verified`, so the digest itself is authenticated. |

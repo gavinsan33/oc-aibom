@@ -637,6 +637,9 @@ func printDescribe(w io.Writer, a aibom.AIBOM, verifyResult aibom.VerifyResult, 
 	if seriesResult.Status != aibom.SeriesAbsent {
 		fmt.Fprintf(w, "Telemetry Series:  %s\n", formatSeriesVerify(seriesResult))
 	}
+	for _, warning := range a.Data.Warnings {
+		fmt.Fprintf(w, "Warning:           %s\n", yellow(warning))
+	}
 	fmt.Fprintln(w)
 	fmt.Fprintln(w, bold("Model:"))
 	if via := a.Data.Model.NameDeclaredVia; via != "" {

@@ -858,6 +858,9 @@ func CycloneDX(a AIBOM) ([]byte, error) {
 	// Root: the run itself.
 	var p cdxProps
 	p.add("aibomrun:record:formatVersion", obj(data["_metadata"])["aibom_version"])
+	for i, warning := range list(data["warnings"]) {
+		p.add(fmt.Sprintf("aibomrun:warning:%d", i), warning)
+	}
 	p.add("aibomrun:experiment:intent", data["experiment_intent"])
 	p.add("aibomrun:experiment:intent:declaredVia", data["experiment_intent_declared_via"])
 	p.add("aibomrun:job:name", em["job_id"])
